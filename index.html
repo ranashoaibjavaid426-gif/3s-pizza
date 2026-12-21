@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3S PIZZA & BEEF PULAO - Khudian Khas</title>
+    <style>
+        :root {
+            --primary: #e63946;
+            --primary-dark: #b5172a;
+            --secondary: #1d3557;
+            --accent: #ffb703;
+            --bg: #f4f6f9;
+            --card-bg: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --whatsapp: #25D366;
+            --radius: 16px;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 105px;
+        }
+        /* Hero Header */
+        header {
+            background: linear-gradient(135deg, #1d3557 0%, #e63946 100%);
+            color: white;
+            padding: 22px 16px 26px;
+            text-align: center;
+            border-bottom-left-radius: 26px;
+            border-bottom-right-radius: 26px;
+            box-shadow: 0 8px 20px rgba(230, 57, 70, 0.25);
+            position: relative;
+        }
+        .brand-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(6px);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        header h1 {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        header p {
+            font-size: 13px;
+            opacity: 0.92;
+        }
+        .container {
+            max-width: 640px;
+            margin: -14px auto 0;
+            padding: 0 14px;
+        }
+        /* Search Bar */
+        .search-box {
+            background: white;
+            border-radius: 14px;
+            padding: 10px 14px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .search-box input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+            color: var(--text);
+        }
+        /* Category Tabs */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+            scrollbar-width: none;
+        }
+        .tabs::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            background: white;
+            border: 1px solid #e5e7eb;
+            color: var(--text);
+            padding: 8px 16px;
+            border-radius: 22px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 10px rgba(230, 57, 70, 0.3);
+        }
+        .section-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--secondary);
+            margin: 18px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-title::before {
+            content: "";
+            width: 5px;
+            height: 18px;
+            background: var(--primary);
+            border-radius: 4px;
+        }
+        /* Menu Cards */
+        .menu-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: transform 0.15s;
+        }
+        .menu-card:active {
+            transform: scale(0.99);
+        }
+        .item-info { flex: 1; }
+        .item-info h3 {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 3px;
+        }
+        .item-info .desc {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+        .item-price {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--primary);
+            background: #fff1f2;
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 8px;
+        }
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f3f4f6;
+            padding: 5px 8px;
+            border-radius: 24px;
+            flex-shrink: 0;
+        }
+        .qty-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .qty-btn.minus {
+            background: #e5e7eb;
+            color: #374151;
+        }
+        .qty-count {
+            font-weight: 700;
+            min-width: 18px;
+            text-align: center;
+            font-size: 15px;
+        }
+        /* Customer Form */
+        .order-form {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 18px 16px;
+            margin-top: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+        .form-group { margin-bottom: 12px; }
+        .form-group label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+        /* Bottom Bar */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(8px);
+            padding: 12px 16px;
+            box-shadow: 0 -6px 18px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+        .total-box {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+        .total-box strong {
+            display: block;
+            font-size: 21px;
+            color: var(--primary);
+            font-weight: 800;
+        }
+        .whatsapp-btn {
+            background: var(--whatsapp);
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+        }
+        /* Admin Trigger */
+        .admin-link {
+            text-align: center;
+            margin: 26px 0 10px;
+        }
+        .admin-link button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            opacity: 0.9;
+        }
+        /* Admin Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.7);
+            z-index: 200;
+            justify-content: center;
+            align-items: flex-end;
+            padding: 12px;
+        }
+        .modal-content {
+            background: white;
+            padding: 20px 16px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 520px;
+            max-height: 88vh;
+            overflow-y: auto;
+        }
+        .modal-content h3 {
+            color: var(--secondary);
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+        .add-item-box {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 16px;
+        }
+        .add-item-box h4 {
+            font-size: 13px;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .add-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .add-grid input, .add-grid select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+        .full-col { grid-column: 1 / -1; }
+        .add-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 9px;
+            border-radius: 8px;
+            font-weight: 700;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+        .admin-item-card {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        .admin-item-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .admin-item-row input {
+            padding: 7px 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+        .admin-name-input { flex: 1; }
+        .admin-price-input { width: 90px; }
+        .del-btn {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .save-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            margin-top: 10px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .close-btn {
+            background: #e5e7eb;
+            color: #374151;
+            border: none;
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: 700;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand-badge">Fresh & Hot Delivery • Khudian Khas</div>
+    <h1>🍕 3S PIZZA & BEEF PULAO</h1>
+    <p>Kasur | Order on WhatsApp: 0321-5589426</p>
+</header>
+
+<div class="container">
+    <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="search-input" placeholder="Pizza ya Beef Pulao search karein..." oninput="renderMenu()">
+    </div>
+
+    <div class="tabs" id="category-tabs"></div>
+
+    <div id="menu-container"></div>
+
+    <div class="order-form">
+        <div class="section-title" style="margin-top: 0;">Customer Delivery Details</div>
+        <div class="form-group">
+            <label for="cust-name">Naam (Full Name) *</label>
+            <input type="text" id="cust-name" placeholder="Apna naam likhein">
+        </div>
+        <div class="form-group">
+            <label for="cust-phone">Mobile Number</label>
+            <input type="tel" id="cust-phone" placeholder="03XX-XXXXXXX">
+        </div>
+        <div class="form-group">
+            <label for="cust-address">Delivery Address *</label>
+            <textarea id="cust-address" rows="2" placeholder="Gali, mohalla, nishan waghaira likhein"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="cust-note">Extra Note (Optional)</label>
+            <input type="text" id="cust-note" placeholder="Extra spicy, cold drink, timing...">
+        </div>
+    </div>
+
+    <div class="admin-link">
+        <button onclick="openAdmin()">🔒 Owner Panel (Items & Rates Manage Karein)</button>
+    </div>
+</div>
+
+<div class="bottom-bar">
+    <div class="total-box">
+        <span id="total-items">0</span> items selected
+        <strong id="total-price">Rs. 0</strong>
+    </div>
+    <button class="whatsapp-btn" onclick="sendWhatsAppOrder()">
+        WhatsApp Order ➔
+    </button>
+</div>
+
+<!-- Admin Modal -->
+<div class="modal" id="admin-modal">
+    <div class="modal-content">
+        <h3>⚙️ Owner Panel: Menu & Rates</h3>
+
+        <div class="add-item-box">
+            <h4>+ Naya Item Add Karein</h4>
+            <div class="add-grid">
+                <input type="text" id="new-name" class="full-col" placeholder="Item ka naam (e.g. Malai Boti Pizza)">
+                <input type="number" id="new-price" placeholder="Rate (Rs.)">
+                <input type="text" id="new-cat" placeholder="Category (e.g. Pizzas)">
+                <input type="text" id="new-desc" class="full-col" placeholder="Chhoti detail (Optional)">
+            </div>
+            <button class="add-btn" onclick="addNewItem()">+ Menu Mein Add Karein</button>
+        </div>
+
+        <h4 style="font-size:13px; color:#374151; margin-bottom:8px;">Maujooda Items Edit Karein:</h4>
+        <div id="admin-items-list"></div>
+
+        <button class="save-btn" onclick="saveAdminChanges()">💾 Sab Changes Save Karein</button>
+        <button class="close-btn" onclick="closeAdmin()">Band Karein</button>
+    </div>
+</div>
+
+<script>
+    const WHATSAPP_NUMBER = "923215589426";
+    const ADMIN_PIN = "1234";
+
+    const DEFAULT_MENU = [
+        { id: "p1", category: "Pizzas", name: "Chicken Tikka Pizza (Medium)", desc: "Fresh dough, tikka chicken & cheese", price: 1100 },
+        { id: "p2", category: "Pizzas", name: "Chicken Tikka Pizza (Large)", desc: "Loaded with chicken & mozzarella", price: 1550 },
+        { id: "p3", category: "Pizzas", name: "Chicken Fajita Pizza (Medium)", desc: "Fajita chicken, capsicum & olives", price: 1150 },
+        { id: "p4", category: "Pizzas", name: "3S Crown Crust Pizza (Large)", desc: "Special cheese-filled crown crust", price: 1750 },
+        { id: "b1", category: "Beef Pulao", name: "Beef Pulao (Single Plate)", desc: "Fresh yakhni beef pulao with raita", price: 450 },
+        { id: "b2", category: "Beef Pulao", name: "Beef Pulao (Half Kg)", desc: "Serves 2 persons with raita & salad", price: 850 },
+        { id: "b3", category: "Beef Pulao", name: "Beef Pulao (1 Kg)", desc: "Family pack with raita & salad", price: 1650 }
+    ];
+
+    let menu = JSON.parse(localStorage.getItem("3s_pizza_menu_v2")) || DEFAULT_MENU;
+    let cart = {};
+    let activeCategory = "All";
+
+    function renderTabs() {
+        const tabs = document.getElementById("category-tabs");
+        const categories = ["All", ...new Set(menu.map(i => i.category))];
+        if (!categories.includes(activeCategory)) activeCategory = "All";
+
+        tabs.innerHTML = categories.map(cat => `
+            <button class="tab-btn ${activeCategory === cat ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</button>
+        `).join("");
+    }
+
+    function setCategory(cat) {
+        activeCategory = cat;
+        renderTabs();
+        renderMenu();
+    }
+
+    function renderMenu() {
+        const container = document.getElementById("menu-container");
+        const query = document.getElementById("search-input").value.trim().toLowerCase();
+        container.innerHTML = "";
+
+        const filtered = menu.filter(item => {
+            const matchCat = activeCategory === "All" || item.category === activeCategory;
+            const matchSearch = item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+            return matchCat && matchSearch;
+        });
+
+        const categories = [...new Set(filtered.map(item => item.category))];
+        if (categories.length === 0) {
+            container.innerHTML = `<p style="text-align:center; color:#6b7280; padding:25px 0;">Koi item nahi mila.</p>`;
+            updateTotals();
+            return;
+        }
+
+        categories.forEach(cat => {
+            const title = document.createElement("div");
+            title.className = "section-title";
+            title.textContent = cat;
+            container.appendChild(title);
+
+            filtered.filter(item => item.category === cat).forEach(item => {
+                const qty = cart[item.id] || 0;
+                const card = document.createElement("div");
+                card.className = "menu-card";
+                card.innerHTML = `
+                    <div class="item-info">
+                        <h3>${item.name}</h3>
+                        <div class="desc">${item.desc || ""}</div>
+                        <div class="item-price">Rs. ${item.price}</div>
+                    </div>
+                    <div class="qty-controls">
+                        <button class="qty-btn minus" onclick="changeQty('${item.id}', -1)">-</button>
+                        <span class="qty-count">${qty}</span>
+                        <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        });
+
+        updateTotals();
+    }
+
+    function changeQty(id, delta) {
+        const next = Math.max(0, (cart[id] || 0) + delta);
+        if (next === 0) delete cart[id];
+        else cart[id] = next;
+        renderMenu();
+    }
+
+    function updateTotals() {
+        let totalItems = 0;
+        let totalPrice = 0;
+        menu.forEach(item => {
+            const qty = cart[item.id] || 0;
+            totalItems += qty;
+            totalPrice += qty * item.price;
+        });
+        document.getElementById("total-items").textContent = totalItems;
+        document.getElementById("total-price").textContent = "Rs. " + totalPrice;
+    }
+
+    function sendWhatsAppOrder() {
+        const itemsOrdered = menu.filter(item => cart[item.id] > 0);
+        if (itemsOrdered.length === 0) {
+            alert("Pehle menu se kam az kam 1 item select karein.");
+            return;
+        }
+        const name = document.getElementById("cust-name").value.trim();
+        const phone = document.getElementById("cust-phone").value.trim();
+        const address = document.getElementById("cust-address").value.trim();
+        const note = document.getElementById("cust-note").value.trim();
+
+        if (!name || !address) {
+            alert("Apna naam aur delivery address zaroor likhein.");
+            return;
+        }
+
+        let total = 0;
+        let message = `*New Order - 3S PIZZA & BEEF PULAO*\n\n`;
+        itemsOrdered.forEach(item => {
+            const qty = cart[item.id];
+            const sub = qty * item.price;
+            total += sub;
+            message += `• ${item.name} x ${qty} = Rs. ${sub}\n`;
+        });
+        message += `\n*Total: Rs. ${total}*\n`;
+        message += `\n*Name:* ${name}`;
+        if (phone) message += `\n*Phone:* ${phone}`;
+        message += `\n*Address:* ${address}`;
+        if (note) message += `\n*Note:* ${note}`;
+
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
+    }
+
+    function openAdmin() {
+        const pin = prompt("Owner PIN enter karein:");
+        if (pin !== ADMIN_PIN) {
+            if (pin !== null) alert("Galat PIN!");
+            return;
+        }
+        renderAdminList();
+        document.getElementById("admin-modal").style.display = "flex";
+    }
+
+    function renderAdminList() {
+        const list = document.getElementById("admin-items-list");
+        list.innerHTML = "";
+        menu.forEach((item, index) => {
+            const card = document.createElement("div");
+            card.className = "admin-item-card";
+            card.innerHTML = `
+                <div class="admin-item-row">
+                    <input type="text" class="admin-name-input" id="edit-name-${index}" value="${item.name}">
+                    <input type="number" class="admin-price-input" id="edit-price-${index}" value="${item.price}">
+                </div>
+                <div class="admin-item-row" style="margin-bottom:0; justify-content:space-between; align-items:center;">
+                    <input type="text" style="flex:1;" id="edit-cat-${index}" value="${item.category}" placeholder="Category">
+                    <button class="del-btn" onclick="deleteItem(${index})">Delete</button>
+                </div>
+            `;
+            list.appendChild(card);
+        });
+    }
+
+    function addNewItem() {
+        const name = document.getElementById("new-name").value.trim();
+        const price = parseInt(document.getElementById("new-price").value, 10);
+        const category = document.getElementById("new-cat").value.trim() || "Special Deals";
+        const desc = document.getElementById("new-desc").value.trim();
+
+        if (!name || isNaN(price) || price <= 0) {
+            alert("Item ka naam aur sahi rate likhein!");
+            return;
+        }
+
+        menu.push({
+            id: "i" + Date.now(),
+            name,
+            price,
+            category,
+            desc
+        });
+
+        document.getElementById("new-name").value = "";
+        document.getElementById("new-price").value = "";
+        document.getElementById("new-cat").value = "";
+        document.getElementById("new-desc").value = "";
+
+        localStorage.setItem("3s_pizza_menu_v2", JSON.stringify(menu));
+        renderAdminList();
+        renderTabs();
+        renderMenu();
+    }
+
+    function deleteItem(index) {
+        if (!confirm("Kya aap is item ko delete karna chahte hain?")) return;
+        const removed = menu.splice(index, 1)[0];
+        if (removed && cart[removed.id]) delete cart[removed.id];
+        localStorage.setItem("3s_pizza_menu_v2", JSON.stringify(menu));
+        renderAdminList();
+        renderTabs();
+        renderMenu();
+    }
+
+    function saveAdminChanges() {
+        menu.forEach((item, index) => {
+            const newName = document.getElementById(`edit-name-${index}`).value.trim();
+            const newPrice = parseInt(document.getElementById(`edit-price-${index}`).value, 10);
+            const newCat = document.getElementById(`edit-cat-${index}`).value.trim();
+
+            if (newName) item.name = newName;
+            if (!isNaN(newPrice) && newPrice > 0) item.price = newPrice;
+            if (newCat) item.category = newCat;
+        });
+
+        localStorage.setItem("3s_pizza_menu_v2", JSON.stringify(menu));
+        renderTabs();
+        renderMenu();
+        closeAdmin();
+        alert("Tamam items aur rates save ho gaye!");
+    }
+
+    function closeAdmin() {
+        document.getElementById("admin-modal").style.display = "none";
+    }
+
+    renderTabs();
+    renderMenu();
+</script>
+</body>
+</html>
